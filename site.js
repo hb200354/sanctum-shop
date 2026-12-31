@@ -47,8 +47,34 @@ function setupBuy() {
   });
 }
 
+// 한 무리에서 하나만 고르는 버튼 (충전 행성 · 꾸미기 아이템)
+function pickOne(selector, onPick) {
+  const all = [...document.querySelectorAll(selector)];
+  all.forEach((btn) => btn.addEventListener("click", () => {
+    all.forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
+    onPick(btn);
+  }));
+}
+
+function setupPicks() {
+  const $ = (id) => document.getElementById(id);
+  pickOne(".pack", (p) => {
+    $("sel-amount").textContent = `${p.dataset.amount}캐시`;
+    $("sel-bonus").textContent = p.dataset.bonus;
+    $("sel-buy").textContent = `${p.dataset.price} 결제하기`;
+    $("sel-buy").dataset.buy = `${p.dataset.amount} 캐시`;
+  });
+  pickOne(".item", (it) => {
+    if (it.dataset.art) $("pv-banner").className = `pv-banner ${it.dataset.art}`;
+    $("pv-name").classList.toggle("glow", it.dataset.name === "glow");
+    $("item-buy").textContent = `${it.dataset.item} 사기`;
+    $("item-buy").dataset.buy = it.dataset.item;
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderFooter();
   fillBusiness();
+  setupPicks();
   setupBuy();
 });

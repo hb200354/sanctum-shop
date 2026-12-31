@@ -19,7 +19,7 @@
     <a class="logo" href="index.html">SANCTUM</a>
     <nav aria-label="상점 메뉴">
       <a href="#cash">캐시 충전</a>
-      <a href="#shop">캐시상점</a>
+      <a href="#shop">꾸미기</a>
       <a href="#member">멤버십</a>
       <a href="#guide">이용 방법</a>
     </nav>
@@ -29,10 +29,9 @@
 
 <main>
   <section class="hero">
-    <div class="planet p-lilac float-a" aria-hidden="true"></div>
     <div class="planet p-sky float-b" aria-hidden="true"></div>
     <div class="planet p-peach ringed float-c" aria-hidden="true"></div>
-    <div class="dot d1" aria-hidden="true"></div><div class="dot d2" aria-hidden="true"></div><div class="dot d3" aria-hidden="true"></div>
+    <div class="dot d1" aria-hidden="true"></div><div class="dot d2" aria-hidden="true"></div><div class="dot d3" aria-hidden="true"></div><div class="dot d4" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <h1 class="wordmark">SANCTUM</h1>
       <p class="hero-copy">말랑한 행성 생텀의 상점이에요.<br>캐시를 충전하고 디스코드 프로필을 꾸며 보세요.</p>
@@ -43,78 +42,89 @@
     </div>
   </section>
 
-  <section id="cash" class="wrap">
-    <h2>생텀 캐시 충전</h2>
-    <p class="lead">1캐시는 1원이에요. 충전한 캐시는 생텀 상점에서만 써요.</p>
-    <ol class="orbit">
-      <li class="pack">
-        <div class="planet p-sky size-1" aria-hidden="true"></div>
-        <p class="amount">5,000<small>캐시</small></p>
-        <p class="price">5,000원</p>
-        <p class="bonus">&nbsp;</p>
-        <button class="btn btn-soft" data-buy="5,000 캐시">충전하기</button>
-      </li>
-      <li class="pack best">
-        <div class="planet p-lilac size-2" aria-hidden="true"></div>
-        <p class="amount">10,500<small>캐시</small></p>
-        <p class="price">10,000원</p>
-        <p class="bonus">500캐시 더 받아요</p>
-        <button class="btn btn-ink" data-buy="10,500 캐시">충전하기</button>
-        <p class="pick">가장 많이 골라요</p>
-      </li>
-      <li class="pack">
-        <div class="planet p-peach size-3" aria-hidden="true"></div>
-        <p class="amount">32,000<small>캐시</small></p>
-        <p class="price">30,000원</p>
-        <p class="bonus">2,000캐시 더 받아요</p>
-        <button class="btn btn-soft" data-buy="32,000 캐시">충전하기</button>
-      </li>
-      <li class="pack">
-        <div class="planet p-lilac ringed size-4" aria-hidden="true"></div>
-        <p class="amount">55,000<small>캐시</small></p>
-        <p class="price">50,000원</p>
-        <p class="bonus">5,000캐시 더 받아요</p>
-        <button class="btn btn-soft" data-buy="55,000 캐시">충전하기</button>
-      </li>
-    </ol>
-    <p id="buy-note" role="status" hidden></p>
-    <p class="fine">더 받은 보너스 캐시는 무상이라 환불되지 않아요. 결제한 만큼의 캐시는 <a href="refund.html">환불정책</a>대로 환불돼요.</p>
+  <!-- 행성 표면: 첫 화면 끝에서 큰 행성의 지평선이 보이고, 충전은 그 위에서 -->
+  <section id="cash" class="surface">
+    <div class="wrap">
+      <h2>생텀 캐시 충전</h2>
+      <p class="lead">1캐시는 1원이에요. 행성을 골라 충전하세요.</p>
+
+      <div class="orbit" role="radiogroup" aria-label="충전 금액">
+        <svg class="orbit-line" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 260 Q500 -40 1000 260"/></svg>
+        <button class="pack" role="radio" aria-checked="false" style="--x:14%; --y:188px"
+          data-amount="5,000" data-price="5,000원" data-bonus="">
+          <span class="planet p-sky size-1" aria-hidden="true"></span>
+          <span class="amount">5,000<small>캐시</small></span>
+        </button>
+        <button class="pack" role="radio" aria-checked="true" style="--x:38%; --y:119px"
+          data-amount="10,500" data-price="10,000원" data-bonus="500캐시 더 받아요">
+          <span class="planet p-lilac size-2" aria-hidden="true"></span>
+          <span class="amount">10,500<small>캐시</small></span>
+          <span class="pick">가장 많이 골라요</span>
+        </button>
+        <button class="pack" role="radio" aria-checked="false" style="--x:62%; --y:119px"
+          data-amount="32,000" data-price="30,000원" data-bonus="2,000캐시 더 받아요">
+          <span class="planet p-peach size-3" aria-hidden="true"></span>
+          <span class="amount">32,000<small>캐시</small></span>
+        </button>
+        <button class="pack" role="radio" aria-checked="false" style="--x:86%; --y:188px"
+          data-amount="55,000" data-price="50,000원" data-bonus="5,000캐시 더 받아요">
+          <span class="planet p-lilac ringed size-4" aria-hidden="true"></span>
+          <span class="amount">55,000<small>캐시</small></span>
+        </button>
+      </div>
+
+      <div class="checkout" aria-live="polite">
+        <p><b id="sel-amount">10,500캐시</b><span id="sel-bonus">500캐시 더 받아요</span></p>
+        <button class="btn btn-ink" id="sel-buy" data-buy="10,500 캐시">10,000원 결제하기</button>
+      </div>
+      <p id="buy-note" role="status" hidden></p>
+      <p class="fine">더 받은 보너스 캐시는 무상이라 환불되지 않아요. 결제한 만큼의 캐시는 <a href="refund.html">환불정책</a>대로 환불돼요.</p>
+    </div>
   </section>
 
   <section id="shop" class="wrap">
-    <h2>캐시상점</h2>
-    <p class="lead">한 번 사면 시즌이 바뀌어도 계속 써요.</p>
-    <div class="tiles">
-      <article class="tile">
-        <div class="art art-1" role="img" aria-label="연보라 하늘에 작은 행성들이 떠 있는 배경"><i></i><i></i><i></i></div>
-        <h3>보라 별가루</h3>
-        <p>움직이는 프로필 배경</p>
-        <p class="price">3,000캐시</p>
-      </article>
-      <article class="tile">
-        <div class="art art-2" role="img" aria-label="복숭아빛 큰 행성 배경"><i></i></div>
-        <h3>복숭아 행성</h3>
-        <p>움직이는 프로필 배경</p>
-        <p class="price">3,000캐시</p>
-      </article>
-      <article class="tile">
-        <div class="art art-3" role="img" aria-label="하늘색 고리 행성 배경"><i></i></div>
-        <h3>하늘 고리 행성</h3>
-        <p>움직이는 프로필 배경</p>
-        <p class="price">5,000캐시</p>
-      </article>
-      <article class="tile">
-        <div class="art art-4" role="img" aria-label="하늘색에서 보라로 바뀌는 닉네임 색"><span>닉네임</span></div>
-        <h3>별빛 이름 색</h3>
-        <p>닉네임 그라데이션 30일</p>
-        <p class="price">2,000캐시</p>
-      </article>
+    <h2>프로필 꾸미기</h2>
+    <p class="lead">눌러 보면 내 프로필에 어떻게 보이는지 바로 보여요. 한 번 사면 시즌이 바뀌어도 계속 써요.</p>
+    <div class="studio">
+      <figure class="preview" aria-label="프로필 미리보기">
+        <div class="pv-banner art-1" id="pv-banner"><i></i><i></i><i></i></div>
+        <div class="pv-body">
+          <span class="pv-avatar" aria-hidden="true"></span>
+          <p class="pv-name" id="pv-name">별빛여행자</p>
+          <p class="pv-title">생텀 여행자</p>
+          <p class="pv-meta">내전 12판 · 출석 34일</p>
+        </div>
+      </figure>
+      <div class="items" role="radiogroup" aria-label="꾸미기 아이템">
+        <button class="item" role="radio" aria-checked="true" data-art="art-1" data-item="보라 별가루">
+          <span class="sw art-1" aria-hidden="true"></span>
+          <span class="item-text"><b>보라 별가루</b><span>프로필 배경</span></span>
+          <span class="item-price">3,000캐시</span>
+        </button>
+        <button class="item" role="radio" aria-checked="false" data-art="art-2" data-item="복숭아 행성">
+          <span class="sw art-2" aria-hidden="true"></span>
+          <span class="item-text"><b>복숭아 행성</b><span>프로필 배경</span></span>
+          <span class="item-price">3,000캐시</span>
+        </button>
+        <button class="item" role="radio" aria-checked="false" data-art="art-3" data-item="하늘 고리 행성">
+          <span class="sw art-3" aria-hidden="true"></span>
+          <span class="item-text"><b>하늘 고리 행성</b><span>프로필 배경</span></span>
+          <span class="item-price">5,000캐시</span>
+        </button>
+        <button class="item" role="radio" aria-checked="false" data-name="glow" data-item="별빛 이름 색">
+          <span class="sw sw-name" aria-hidden="true">가</span>
+          <span class="item-text"><b>별빛 이름 색</b><span>닉네임 그라데이션 30일</span></span>
+          <span class="item-price">2,000캐시</span>
+        </button>
+        <button class="btn btn-ink items-buy" id="item-buy" data-buy="보라 별가루">보라 별가루 사기</button>
+        <p class="fine">상품은 계속 늘어나요. 지금 보이는 건 예시예요.</p>
+      </div>
     </div>
   </section>
 
   <section id="member" class="wrap">
     <div class="member">
-      <div class="planet p-sky size-m" aria-hidden="true"></div>
+      <div class="planet p-sky ringed size-m" aria-hidden="true"></div>
       <div class="member-text">
         <h2>생텀 멤버십</h2>
         <p>멤버십 전용 칭호와 이름 색, 전용 프로필 배경을 받고, 매달 새 배경을 먼저 받아요.</p>
@@ -133,28 +143,29 @@
     <ol class="steps">
       <li><b>디스코드로 로그인</b><span>생텀 서버에서 쓰는 계정으로 들어와요.</span></li>
       <li><b>캐시 충전이나 멤버십</b><span>필요한 만큼 충전하거나 구독해요.</span></li>
-      <li><b>아이템 고르기</b><span>캐시상점에서 배경이나 이름 색을 골라요.</span></li>
+      <li><b>아이템 고르기</b><span>미리 보고 마음에 드는 걸 골라요.</span></li>
       <li><b>디스코드에 바로 적용</b><span>생텀 서버의 내 프로필에서 확인해요.</span></li>
     </ol>
   </section>
 
-  <section class="wrap">
-    <h2>꼭 알아 두세요</h2>
-    <dl class="notes">
-      <div><dt>캐시와 시즌 포인트는 따로예요</dt><dd>캐시로 시즌 포인트를 사거나, 시즌 포인트를 캐시나 현금으로 바꿀 수 없어요.</dd></div>
-      <div><dt>환불</dt><dd>쓰지 않은 유상 캐시는 결제 후 7일 안에 전액 환불돼요. 자세한 건 <a href="refund.html">환불정책</a>에 있어요.</dd></div>
-      <div><dt>만 19세 미만</dt><dd>보호자의 동의를 받고 결제해 주세요. 동의 없이 한 결제는 취소할 수 있어요.</dd></div>
-      <div><dt>문의</dt><dd>생텀 디스코드의 신고·건의 채널이나 아래 이메일로 알려 주세요.</dd></div>
-    </dl>
-  </section>
-
-  <section class="wrap">
-    <h2>자주 묻는 질문</h2>
-    <div class="faq">
-      <details><summary>캐시를 다른 사람에게 선물할 수 있나요?</summary><p>지금은 선물과 양도가 안 돼요. 본인 디스코드 계정에서만 쓸 수 있어요.</p></details>
-      <details><summary>캐시에 유효기간이 있나요?</summary><p>유상 캐시는 마지막으로 쓴 날부터 5년 동안 쓸 수 있어요. 이벤트로 받은 무상 캐시는 받을 때 안내한 기간 동안만 써요.</p></details>
-      <details><summary>산 아이템이 디스코드에 안 보여요</summary><p>생텀 디스코드의 내프로필 채널에서 확인해 주세요. 그래도 안 보이면 주문번호와 함께 문의해 주세요.</p></details>
-      <details><summary>디스코드 서버를 나가면 캐시는 어떻게 되나요?</summary><p>캐시와 아이템은 디스코드 계정에 남아 있어요. 다시 들어오면 그대로 쓸 수 있어요.</p></details>
+  <section class="wrap split">
+    <div>
+      <h2>꼭 알아 두세요</h2>
+      <dl class="notes">
+        <dt>캐시와 시즌 포인트는 따로예요</dt><dd>캐시로 시즌 포인트를 사거나, 시즌 포인트를 캐시나 현금으로 바꿀 수 없어요.</dd>
+        <dt>환불</dt><dd>쓰지 않은 유상 캐시는 결제 후 7일 안에 전액 환불돼요. 자세한 건 <a href="refund.html">환불정책</a>에 있어요.</dd>
+        <dt>만 19세 미만</dt><dd>보호자의 동의를 받고 결제해 주세요. 동의 없이 한 결제는 취소할 수 있어요.</dd>
+        <dt>문의</dt><dd>생텀 디스코드의 신고·건의 채널이나 아래 이메일로 알려 주세요.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details><summary>캐시를 다른 사람에게 선물할 수 있나요?</summary><p>지금은 선물과 양도가 안 돼요. 본인 디스코드 계정에서만 쓸 수 있어요.</p></details>
+        <details><summary>캐시에 유효기간이 있나요?</summary><p>유상 캐시는 마지막으로 쓴 날부터 5년 동안 쓸 수 있어요. 이벤트로 받은 무상 캐시는 받을 때 안내한 기간 동안만 써요.</p></details>
+        <details><summary>산 아이템이 디스코드에 안 보여요</summary><p>생텀 디스코드의 내프로필 채널에서 확인해 주세요. 그래도 안 보이면 주문번호와 함께 문의해 주세요.</p></details>
+        <details><summary>디스코드 서버를 나가면 캐시는 어떻게 되나요?</summary><p>캐시와 아이템은 디스코드 계정에 남아 있어요. 다시 들어오면 그대로 쓸 수 있어요.</p></details>
+      </div>
     </div>
   </section>
 </main>
