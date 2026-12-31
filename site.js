@@ -34,17 +34,35 @@ function fillBusiness() {
 }
 
 // 결제는 결제대행 심사가 끝나면 연결한다. 지금은 안내만.
+let toastTimer;
+function toast(text) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = text;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+}
+
 function setupBuy() {
-  const note = document.getElementById("buy-note");
   document.querySelectorAll("[data-buy]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (note) {
-        note.textContent = `「${btn.dataset.buy}」 결제는 곧 열려요. 디스코드 로그인과 결제 연결을 준비하고 있어요.`;
-        note.hidden = false;
-        note.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+      toast(`「${btn.dataset.buy}」 결제는 곧 열려요. 디스코드 로그인과 결제 연결을 준비하고 있어요.`);
     });
   });
+}
+
+// 탭: 주소의 #이름에 맞는 장면 하나만 보인다
+const SCENES = ["home", "cash", "shop", "member", "help"];
+function route() {
+  const id = SCENES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  document.querySelectorAll(".scene").forEach((s) => { s.hidden = s.id !== id; });
+  document.querySelectorAll(".tab").forEach((a) => {
+    if (a.getAttribute("href") === `#${id}`) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".stage")?.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 
 // 한 무리에서 하나만 고르는 버튼 (충전 행성 · 꾸미기 아이템)
@@ -64,17 +82,107 @@ function setupPicks() {
     $("sel-buy").textContent = `${p.dataset.price} 결제하기`;
     $("sel-buy").dataset.buy = `${p.dataset.amount} 캐시`;
   });
-  pickOne(".item", (it) => {
+  pickOne(".slot", (it) => {
     if (it.dataset.art) $("pv-banner").className = `pv-banner ${it.dataset.art}`;
-    $("pv-name").classList.toggle("glow", it.dataset.name === "glow");
-    $("item-buy").textContent = `${it.dataset.item} 사기`;
+    if (it.dataset.name) $("pv-name").className = `pv-name ${it.dataset.name}`;
+    $("item-name").textContent = it.dataset.item;
+    $("item-price").textContent = it.dataset.price;
+    $("item-grade").textContent = it.dataset.grade;
+    $("item-grade").dataset.grade = it.dataset.grade;
     $("item-buy").dataset.buy = it.dataset.item;
+  });
+  // 진열대 종류 거르기
+  const chips = [...document.querySelectorAll(".chip")];
+  chips.forEach((c) => c.addEventListener("click", () => {
+    chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+    document.querySelectorAll(".slot").forEach((s) => {
+      s.hidden = c.dataset.filter !== "all" && s.dataset.kind !== c.dataset.filter;
+    });
+  }));
+}
+
+// ── 디스코드 로그인 (Supabase Auth) ──
+// publishable 키는 원래 공개용. 표는 전부 잠겨 있고, 로그인한 사람은 shop_me() 로 자기 정보만 읽는다.
+const SUPABASE_URL = "https://lovdijtvdsiatiuwoeuq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8Qz-ZlhK8xXL3zeNKDGYJQ_eyRBcI2V";
+// 봇 포인트상점 배경 코드 → 이름 (dingdang/features/shop.py ITEMS)
+const ITEM_NAMES = {
+  f_purple: "보라 수정", f_blue: "푸른 달", f_gold: "황금 성", f_red: "붉은 달",
+  lavender: "라벤더 정원", sakura: "벚꽃 정원", ocean: "심해 궁전", green: "초록 숲",
+  ice: "오로라 얼음성", crimson: "핏빛 가시",
+};
+
+function setupAuth() {
+  const $ = (id) => document.getElementById(id);
+  if (!window.supabase || !$("login")) return;
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce" } });
+
+  $("login").addEventListener("click", () => {
+    sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: location.origin + location.pathname } });
+  });
+  $("logout").addEventListener("click", () => sb.auth.signOut());
+  $("me-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = $("me-menu").hidden;
+    $("me-menu").hidden = !open;
+    $("me-btn").setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => {
+    if (!$("me").contains(e.target)) { $("me-menu").hidden = true; $("me-btn").setAttribute("aria-expanded", "false"); }
+  });
+
+  let shownFor = null;
+  async function render(session) {
+    const user = session?.user;
+    $("login").hidden = !!user;
+    $("me").hidden = !user;
+    $("wallet").classList.toggle("out", !user);
+    if (!user) {
+      shownFor = null;
+      $("wallet-amt").textContent = "로그인하면 보여요";
+      return;
+    }
+    if (shownFor === user.id) return;
+    shownFor = user.id;
+    const meta = user.user_metadata || {};
+    const name = meta.custom_claims?.global_name || meta.full_name || meta.name || "여행자";
+    const avatar = String(meta.avatar_url || "");
+    $("me-name").textContent = name;
+    $("me-menu-name").textContent = name;
+    $("pv-name").textContent = name;
+    if (avatar.startsWith("https://cdn.discordapp.com/")) {
+      $("me-img").src = avatar;
+      $("pv-avatar").style.backgroundImage = `url("${avatar}")`;
+    }
+    const { data, error } = await sb.rpc("shop_me");
+    if (error || !data) {
+      $("wallet-amt").textContent = "불러오지 못했어요";
+      return;
+    }
+    $("wallet-amt").textContent = `${Number(data.cash).toLocaleString("ko-KR")}캐시`;
+    $("me-cash").textContent = `${Number(data.cash).toLocaleString("ko-KR")}캐시`;
+    $("me-title").textContent = data.title || "없음";
+    $("pv-title").textContent = data.title || "생텀 여행자";
+    const items = (data.items || []).map((c) => ITEM_NAMES[c] || c);
+    $("me-items").textContent = items.length ? items.join(", ") : "아직 없어요";
+    $("me-warn").hidden = data.member;
+  }
+
+  sb.auth.onAuthStateChange((_event, session) => { setTimeout(() => render(session), 0); });
+  sb.auth.getSession().then(({ data }) => {
+    if (new URLSearchParams(location.search).has("code")) history.replaceState(null, "", location.pathname + location.hash);
+    render(data.session);
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   renderFooter();
   fillBusiness();
-  setupPicks();
+  if (document.querySelector(".scene")) {
+    setupPicks();
+    route();
+    window.addEventListener("hashchange", route);
+  }
   setupBuy();
+  setupAuth();
 });
