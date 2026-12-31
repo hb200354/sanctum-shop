@@ -137,6 +137,7 @@ function setupAuth() {
     $("login").hidden = !!user;
     $("me").hidden = !user;
     $("wallet").classList.toggle("out", !user);
+    $("wallet-p").hidden = !user;
     if (!user) {
       shownFor = null;
       $("wallet-amt").textContent = "로그인하면 보여요";
@@ -160,6 +161,9 @@ function setupAuth() {
       return;
     }
     $("wallet-amt").textContent = `${Number(data.cash).toLocaleString("ko-KR")}캐시`;
+    const pts = `${Number(data.points).toLocaleString("ko-KR")}P`;
+    $("wallet-pts").textContent = pts;
+    $("me-pts").textContent = pts;
     $("me-cash").textContent = `${Number(data.cash).toLocaleString("ko-KR")}캐시`;
     $("me-title").textContent = data.title || "없음";
     $("pv-title").textContent = data.title || "생텀 여행자";

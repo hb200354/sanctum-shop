@@ -17,6 +17,10 @@
 <body class="app">
 <header class="bar">
   <a class="logo" href="#home">SANCTUM</a>
+  <div class="wallet" id="wallet-p" title="이번 시즌 포인트" hidden>
+    <span class="star" aria-hidden="true"></span>
+    <span id="wallet-pts"></span>
+  </div>
   <div class="wallet out" id="wallet" title="내 생텀 캐시">
     <span class="coin" aria-hidden="true"></span>
     <span id="wallet-amt">로그인하면 보여요</span>
@@ -27,6 +31,7 @@
     <div class="me-menu" id="me-menu" hidden>
       <h3 id="me-menu-name"></h3>
       <dl>
+        <dt>시즌 포인트</dt><dd id="me-pts">-</dd>
         <dt>캐시</dt><dd id="me-cash">-</dd>
         <dt>대표 칭호</dt><dd id="me-title">-</dd>
         <dt>가진 배경</dt><dd id="me-items">-</dd>

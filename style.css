@@ -65,6 +65,8 @@ body.app::before { width: 520px; height: 520px; right: -180px; bottom: -220px; b
 .wallet { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px 0 12px; border-radius: 999px; background: var(--white);
   box-shadow: 0 4px 0 var(--ledge); font-weight: 700; font-size: 15px; }
 .wallet .coin { font-size: 22px; }
+.star { display: inline-block; width: 22px; height: 22px; flex: none; background: var(--lilac-d);
+  clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 100%, 50% 78%, 19% 100%, 29% 61%, 0 38%, 37% 35%); }
 .bar .btn { padding: 11px 18px; font-size: 14px; }
 .me { position: relative; }
 .me-btn { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 5px; border: 0; border-radius: 999px; background: var(--white);
