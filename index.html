@@ -56,21 +56,21 @@
     <div class="feature panel">
       <div class="showcase" aria-hidden="true">
         <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
-        <div class="planet p-sky ringed hero-planet float-a"></div>
+        <img class="hero-card float-a" src="assets/bg/ice.jpg" alt="">
         <div class="pedestal"></div>
       </div>
       <div class="feature-info">
         <p class="grade-pill" data-grade="희귀">희귀</p>
-        <h1>하늘 고리 행성</h1>
-        <p class="feature-copy">이번 주 새로 들어온 프로필 배경이에요. 생텀 프로필 카드 위쪽에 노란 고리 행성이 떠요.</p>
-        <p class="price-big"><span class="coin" aria-hidden="true"></span>5,000</p>
+        <h1>오로라 얼음성</h1>
+        <p class="feature-copy">디스코드 프로필 카드에 쓰는 배경이에요. 활동으로 모은 시즌 포인트로 사고, 시즌이 바뀌어도 계속 써요.</p>
+        <p class="price-big"><span class="star" aria-hidden="true"></span>1,500P</p>
         <div class="feature-actions">
           <a class="btn btn-ink chunky" href="#shop">꾸미기에서 보기</a>
-          <a class="btn btn-soft chunky" href="#cash">캐시 충전</a>
+          <a class="btn btn-soft chunky" href="#member">멤버십</a>
         </div>
       </div>
     </div>
-    <p class="welcome">말랑한 행성 생텀의 상점이에요. 캐시를 충전하고 디스코드 프로필을 꾸며 보세요.</p>
+    <p class="welcome">말랑한 행성 생텀의 상점이에요. 디스코드로 로그인하면 내 포인트와 배경이 보여요.</p>
   </section>
 
   <!-- 충전: 궤도 위 행성 고르기 -->
@@ -112,55 +112,28 @@
     <p class="fine">더 받은 보너스 캐시는 무상이라 환불되지 않아요. 결제한 만큼의 캐시는 <a href="refund.html">환불정책</a>대로 환불돼요.</p>
   </section>
 
-  <!-- 꾸미기: 받침대 미리보기 + 진열대 -->
+  <!-- 꾸미기: 큰 미리보기 + 진열대 (상품 목록은 site.js CATALOG 에서 그린다) -->
   <section class="scene" id="shop" aria-label="꾸미기" hidden>
     <div class="studio">
       <div class="viewer panel">
-        <figure class="preview" aria-label="프로필 미리보기">
-          <div class="pv-banner art-3" id="pv-banner"><i></i><i></i><i></i></div>
-          <div class="pv-body">
-            <span class="pv-avatar" id="pv-avatar" aria-hidden="true"></span>
-            <p class="pv-name" id="pv-name">별빛여행자</p>
-            <p class="pv-title" id="pv-title">생텀 여행자</p>
-          </div>
-        </figure>
+        <img class="pv-card" id="pv-card" src="assets/bg/ice.jpg" alt="고른 배경을 쓴 프로필 카드 미리보기">
         <div class="pedestal small" aria-hidden="true"></div>
         <div class="buybar">
-          <p><span class="grade-pill" id="item-grade" data-grade="희귀">희귀</span><b id="item-name">하늘 고리 행성</b></p>
-          <button class="btn btn-ink chunky" id="item-buy" data-buy="하늘 고리 행성"><span class="coin" aria-hidden="true"></span><span id="item-price">5,000</span> 사기</button>
+          <p><span class="grade-pill" id="item-grade" data-grade="희귀">희귀</span><b id="item-name">오로라 얼음성</b></p>
+          <button class="btn btn-ink chunky" id="item-act"><span class="star" aria-hidden="true"></span><span id="item-act-text">1,500P로 사기</span></button>
         </div>
       </div>
 
       <div class="shelf panel">
-        <div class="chips" role="group" aria-label="종류">
+        <div class="chips" role="group" aria-label="거르기">
           <button class="chip" aria-pressed="true" data-filter="all">전체</button>
-          <button class="chip" aria-pressed="false" data-filter="bg">배경</button>
-          <button class="chip" aria-pressed="false" data-filter="name">이름 색</button>
+          <button class="chip" aria-pressed="false" data-filter="일반">일반</button>
+          <button class="chip" aria-pressed="false" data-filter="고급">고급</button>
+          <button class="chip" aria-pressed="false" data-filter="희귀">희귀</button>
+          <button class="chip" aria-pressed="false" data-filter="mine">내 배경</button>
         </div>
-        <div class="slots" role="radiogroup" aria-label="꾸미기 아이템">
-          <button class="slot" role="radio" aria-checked="false" data-kind="bg" data-art="art-1" data-item="보라 별가루" data-price="3,000" data-grade="일반">
-            <span class="sw art-1" aria-hidden="true"></span><b>보라 별가루</b><span class="slot-price"><span class="coin" aria-hidden="true"></span>3,000</span>
-          </button>
-          <button class="slot" role="radio" aria-checked="false" data-kind="bg" data-art="art-4" data-item="구름 바다" data-price="3,000" data-grade="일반">
-            <span class="sw art-4" aria-hidden="true"></span><b>구름 바다</b><span class="slot-price"><span class="coin" aria-hidden="true"></span>3,000</span>
-          </button>
-          <button class="slot" role="radio" aria-checked="false" data-kind="bg" data-art="art-2" data-item="복숭아 행성" data-price="4,000" data-grade="고급">
-            <span class="sw art-2" aria-hidden="true"></span><b>복숭아 행성</b><span class="slot-price"><span class="coin" aria-hidden="true"></span>4,000</span>
-          </button>
-          <button class="slot" role="radio" aria-checked="false" data-kind="bg" data-art="art-5" data-item="노을 행성" data-price="4,000" data-grade="고급">
-            <span class="sw art-5" aria-hidden="true"></span><b>노을 행성</b><span class="slot-price"><span class="coin" aria-hidden="true"></span>4,000</span>
-          </button>
-          <button class="slot" role="radio" aria-checked="true" data-kind="bg" data-art="art-3" data-item="하늘 고리 행성" data-price="5,000" data-grade="희귀">
-            <span class="sw art-3" aria-hidden="true"></span><b>하늘 고리 행성</b><span class="slot-price"><span class="coin" aria-hidden="true"></span>5,000</span>
-          </button>
-          <button class="slot" role="radio" aria-checked="false" data-kind="name" data-name="glow" data-item="별빛 이름 색" data-price="2,000" data-grade="고급">
-            <span class="sw sw-name glow" aria-hidden="true">가</span><b>별빛 이름 색</b><span class="slot-price"><span class="coin" aria-hidden="true"></span>2,000</span>
-          </button>
-          <button class="slot" role="radio" aria-checked="false" data-kind="name" data-name="peach" data-item="복숭아 이름 색" data-price="1,500" data-grade="일반">
-            <span class="sw sw-name peach" aria-hidden="true">가</span><b>복숭아 이름 색</b><span class="slot-price"><span class="coin" aria-hidden="true"></span>1,500</span>
-          </button>
-        </div>
-        <p class="fine">상품은 계속 늘어나요. 지금 보이는 건 예시예요. 한 번 사면 시즌이 바뀌어도 계속 써요.</p>
+        <div class="slots" id="slots" role="radiogroup" aria-label="프로필 배경"></div>
+        <p class="fine">시즌 포인트로 사요. 한 번 사면 시즌이 바뀌어도 계속 써요. 캐시로 사는 배경은 곧 들어와요.</p>
       </div>
     </div>
   </section>
@@ -179,7 +152,6 @@
         <h2>멤버가 되면 받아요</h2>
         <ul>
           <li><span class="perk pk-title" aria-hidden="true">멤버</span><b>멤버 전용 칭호</b><span>프로필과 서버 이름 옆에 붙어요.</span></li>
-          <li><span class="perk pk-name" aria-hidden="true">가</span><b>전용 이름 색</b><span>멤버만 쓰는 은하수 그라데이션이에요.</span></li>
           <li><span class="perk sw art-1" aria-hidden="true"></span><b>전용 프로필 배경</b><span>멤버 기간 동안 바로 쓸 수 있어요.</span></li>
           <li><span class="perk pk-month" aria-hidden="true">1일</span><b>매달 새 배경 먼저</b><span>새 배경이 나오면 상점보다 먼저 받아요.</span></li>
         </ul>
