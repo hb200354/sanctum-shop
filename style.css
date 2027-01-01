@@ -301,6 +301,28 @@ footer:not(.strip) p { margin: 12px 0 0; }
   .me-btn { padding: 0 5px; }
   .toast { bottom: 96px; }
 }
+/* ── 별빛 상점 (미리보기) ── */
+.t-star { border-radius: 0; background: var(--butter-d);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.star-hero { background: var(--lilac-l); box-shadow: 0 7px 0 var(--lilac); }
+.star-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0; }
+.star-item { display: grid; gap: 4px; padding: 16px; border-radius: 24px; background: var(--white); }
+.si-art { display: block; height: 96px; border-radius: 18px; margin-bottom: 8px; position: relative; overflow: hidden; }
+.si-cafe .si-art { background: radial-gradient(circle at 50% 62%, #fff 0 18%, transparent 19%), radial-gradient(circle at 50% 60%, var(--peach-d) 0 30%, transparent 31%) var(--peach); }
+.si-store .si-art { background: linear-gradient(var(--sky-d), var(--sky-d)) 50% 58% / 46% 44% no-repeat, linear-gradient(#fff, #fff) 50% 40% / 30% 10% no-repeat, var(--sky); }
+.star-item b { font-size: 15px; }
+.si-cost { font: 20px var(--round); }
+.star-item em { font-style: normal; font-size: 13px; color: var(--ink-soft); }
+.star-bar { background: var(--white); }
+.star-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+.star-how h2 { font-size: 22px; }
+.steps.steps-col { grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+.steps.steps-col::before { display: none; }
+.steps.steps-col li { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; }
+.steps.steps-col li::before { grid-row: span 2; margin: 0; }
+@media (max-width: 1000px) { .star-how { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .star-items { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

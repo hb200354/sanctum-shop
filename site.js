@@ -2,7 +2,7 @@
 const BUSINESS = {
   name: "생텀 (SANCTUM)",        // 상호
   owner: "대표자명",              // 대표자
-  regNo: "000-00-00000",          // 사업자등록번호
+  regNo: "108-25-52372",          // 사업자등록번호
   mailOrderNo: "신고 진행 중",     // 통신판매업 신고번호
   address: "사업장 주소",
   email: "contact@example.com",
@@ -53,7 +53,7 @@ function setupBuy() {
 }
 
 // 탭: 주소의 #이름에 맞는 장면 하나만 보인다
-const SCENES = ["home", "cash", "shop", "member", "matches", "help", "admin"];
+const SCENES = ["home", "cash", "shop", "member", "stars", "matches", "help", "admin"];
 function route() {
   let id = SCENES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   if (id === "admin" && document.getElementById("tab-admin")?.hidden) id = "home";  // 운영진만
@@ -148,6 +148,33 @@ function setupShelf() {
     renderShelf();
   }));
   renderShelf();
+}
+
+// ── 별빛 상점 미리보기 (config [stars] items 와 같게 · 실제 확인은 봇이) ──
+const STAR_ITEMS = [
+  ["cafe", "카페 아메리카노 쿠폰", 450, 4500],
+  ["store", "편의점 모바일 상품권 3천 원", 300, 3000],
+  ["store5", "편의점 모바일 상품권 5천 원", 500, 5000],
+];
+function renderStarItems() {
+  const box = document.getElementById("s-items");
+  if (!box) return;
+  box.replaceChildren(...STAR_ITEMS.map(([code, name, cost, won]) => {
+    const c = document.createElement("div");
+    c.className = `star-item si-${code.replace(/\d+$/, "")}`;
+    const art = document.createElement("span");
+    art.className = "si-art";
+    art.setAttribute("aria-hidden", "true");
+    const b = document.createElement("b");
+    b.textContent = name;
+    const p = document.createElement("span");
+    p.className = "si-cost";
+    p.textContent = `별빛 ${cost.toLocaleString("ko-KR")}`;
+    const w = document.createElement("em");
+    w.textContent = `${won.toLocaleString("ko-KR")}원 상당`;
+    c.append(art, b, p, w);
+    return c;
+  }));
 }
 
 // ── 대시보드 · 내전 기록 · 운영진 (로그인한 서버 멤버만 · 읽기 전용) ──
@@ -287,11 +314,27 @@ function setupAuth() {
     $("me-items").textContent = items.length ? items.join(", ") : "아직 없어요";
     $("me-warn").hidden = data.member;
     renderShelf();
+    loadInterest();
     const [dash, admin] = await Promise.all([sb.rpc("web_dashboard"), sb.rpc("web_admin")]);
     renderDash(dash.data);
     renderAdmin(admin.data);
     loadMatches();
   }
+
+  async function loadInterest(on) {
+    const { data } = await sb.rpc("web_interest", { p_topic: "stars", p_on: on ?? null });
+    if (!data) return;
+    $("s-count").textContent = `${Number(data.count).toLocaleString("ko-KR")}명`;
+    $("s-count-text").textContent = "이 별빛 상점을 기다리고 있어요";
+    $("s-want").textContent = data.mine ? "알림 신청했어요" : "열리면 알려 주세요";
+    $("s-want").dataset.mine = data.mine ? "1" : "0";
+  }
+  $("s-want").addEventListener("click", async () => {
+    if (!shop.me) { toast("디스코드로 로그인하면 알림을 신청할 수 있어요."); return; }
+    const mine = $("s-want").dataset.mine === "1";
+    await loadInterest(!mine);
+    toast(mine ? "알림 신청을 취소했어요." : "별빛 상점이 열리면 공지로 알려 드릴게요.");
+  });
 
   async function loadMatches() {
     const mine = document.querySelector("#matches .chip[aria-pressed='true']")?.dataset.mine === "1";
@@ -369,6 +412,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.querySelector(".scene")) {
     setupPicks();
     setupShelf();
+    renderStarItems();
     route();
     window.addEventListener("hashchange", route);
   }
