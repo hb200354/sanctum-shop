@@ -53,9 +53,10 @@ function setupBuy() {
 }
 
 // 탭: 주소의 #이름에 맞는 장면 하나만 보인다
-const SCENES = ["home", "cash", "shop", "member", "help"];
+const SCENES = ["home", "cash", "shop", "member", "matches", "help", "admin"];
 function route() {
-  const id = SCENES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  let id = SCENES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  if (id === "admin" && document.getElementById("tab-admin")?.hidden) id = "home";  // 운영진만
   document.querySelectorAll(".scene").forEach((s) => { s.hidden = s.id !== id; });
   document.querySelectorAll(".tab").forEach((a) => {
     if (a.getAttribute("href") === `#${id}`) a.setAttribute("aria-current", "page");
@@ -101,7 +102,7 @@ function renderShelf() {
   if (!box) return;
   const owned = new Set(shop.me?.items || []);
   const using = shop.me?.background;
-  const filter = document.querySelector(".chip[aria-pressed='true']")?.dataset.filter || "all";
+  const filter = document.querySelector("#shop .chip[aria-pressed='true']")?.dataset.filter || "all";
   box.replaceChildren(...CATALOG.map(([key, name, grade]) => {
     const b = document.createElement("button");
     b.className = "slot";
@@ -141,12 +142,107 @@ function renderShelf() {
 }
 
 function setupShelf() {
-  const chips = [...document.querySelectorAll(".chip")];
+  const chips = [...document.querySelectorAll("#shop .chip")];
   chips.forEach((c) => c.addEventListener("click", () => {
     chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
     renderShelf();
   }));
   renderShelf();
+}
+
+// ── 대시보드 · 내전 기록 · 운영진 (로그인한 서버 멤버만 · 읽기 전용) ──
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+const num = (v) => Number(v || 0).toLocaleString("ko-KR");
+function when(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+const POS = ["탑", "정글", "미드", "원딜", "서폿"];
+
+function renderDash(d) {
+  const $ = (id) => document.getElementById(id);
+  $("dash").hidden = !d;
+  if (!d) return;
+  $("d-att").textContent = `${num(d.today_attendance)}명`;
+  $("d-pts").textContent = `${num(d.my.points)}P`;
+  $("d-days").textContent = `${num(d.my.days)}일`;
+  $("d-score").textContent = d.my.games ? `${num(d.my.score)}점` : "-";
+  $("d-note").textContent = d.my.attended_today ? "오늘 출석했어요." : "오늘 아직 출석 안 했어요. 디스코드 출석체크 채널에서 눌러 주세요.";
+  const rank = $("d-rank");
+  rank.replaceChildren(...(d.ranking.length ? d.ranking.map((r) => {
+    const li = el("li");
+    li.append(el("span", "rk", r.rank), el("span", "nm", r.name), el("span", "sc", `${num(r.score)}점`), el("span", "gm", `${r.wins}승 ${r.games - r.wins}패`));
+    return li;
+  }) : [el("li", "empty", "이번 시즌 내전이 아직 없어요. 첫 판을 열어 보세요.")]));
+  const live = [
+    ...d.inhouse.map((m) => [`${m.high_tier ? "고티어 " : ""}내전 #${m.id}`, `${m.game_mode} · ${m.joined}/${m.size}명`,
+      m.scheduled_at ? `${when(m.scheduled_at)} 시작` : ({ open: "모집 중", teams: "팀 정하는 중", locked: "경기 중" }[m.status] || "")]),
+    ...d.parties.map((p) => [`${p.mode} 파티`, `${p.host} · ${p.joined}/${p.size}명`, "모집 중"]),
+  ];
+  $("d-live").replaceChildren(...(live.length ? live.map(([a, b, c]) => {
+    const li = el("li");
+    li.append(el("b", "", a), el("span", "", b), el("em", "", c));
+    return li;
+  }) : [el("li", "empty", "지금 열린 파티나 내전이 없어요.")]));
+}
+
+function renderMatches(list) {
+  const box = document.getElementById("m-list");
+  document.getElementById("m-empty").hidden = !!(list && list.length);
+  if (list && !list.length) document.getElementById("m-empty").textContent = "아직 끝난 내전이 없어요.";
+  box.replaceChildren(...(list || []).map((m) => {
+    const card = el("article", "match" + (m.mine ? " mine" : ""));
+    const head = el("div", "match-head");
+    head.append(el("b", "", `#${m.id}`), el("span", "", [m.official_label || (m.official ? "공식 대회" : ""), m.high_tier ? "고티어" : "", m.game_mode, when(m.decided_at)].filter(Boolean).join(" · ")));
+    if (m.unranked) head.append(el("em", "", "랭킹 미반영"));
+    const teams = el("div", "teams");
+    for (const side of ["blue", "red"]) {
+      const t = el("div", `team ${side}` + (m.winner === side ? " win" : ""));
+      t.append(el("p", "team-name", `${side === "blue" ? "블루" : "레드"}${m.winner === side ? " · 승리" : ""}`));
+      const ul = el("ul");
+      (m.players || []).filter((x) => x.team === side)
+        .sort((a, b) => POS.indexOf(a.position) - POS.indexOf(b.position))
+        .forEach((x) => { const li = el("li", x.me ? "me" : ""); li.append(el("span", "pos", x.position || "-"), el("span", "", x.name)); ul.append(li); });
+      t.append(ul);
+      teams.append(t);
+    }
+    card.append(head, teams);
+    return card;
+  }));
+}
+
+function renderAdmin(a) {
+  const $ = (id) => document.getElementById(id);
+  $("tab-admin").hidden = !a;
+  if (!a) { if (location.hash === "#admin") route(); return; }
+  const ret = a.retention.joined ? `${Math.round((a.retention.stayed * 100) / a.retention.joined)}%` : "-";
+  $("a-tiles").replaceChildren(...[
+    ["서버 멤버", `${num(a.members)}명`], ["오늘 출석", `${num(a.today_attendance)}명`], ["7일 안에 활동", `${num(a.active_7d)}명`],
+    ["7일 안에 입장", `${num(a.joined_7d)}명`], ["2주 차까지 남음", ret, `${a.retention.stayed}/${a.retention.joined}명`],
+    ["여행 도장 완료", `${num(a.quests_done)}명`],
+  ].map(([k, v, sub]) => { const d = el("div", "tile-stat"); d.append(el("span", "", k), el("b", "", v)); if (sub) d.append(el("em", "", sub)); return d; }));
+  const max = Math.max(1, ...a.daily.map((x) => x.attendance));
+  $("a-bars").replaceChildren(...a.daily.map((x) => {
+    const col = el("div", "day-bar");
+    const fill = el("i");
+    fill.style.height = `${Math.round((x.attendance / max) * 100)}%`;
+    fill.title = `출석 ${x.attendance}명`;
+    col.append(el("em", "", x.joined ? `+${x.joined}` : ""), fill, el("span", "", x.day.slice(5).replace("-", "/")));
+    return col;
+  }));
+  const rows = (id, items, fn, none) => $(id).replaceChildren(...(items.length ? items.map((it) => {
+    const li = el("li"); fn(it).forEach(([c, t]) => li.append(el("span", c, t))); return li;
+  }) : [el("li", "empty", none)]));
+  rows("a-ver", a.verifications, (v) => [["nm", v.name], ["", `${v.tier} · ${v.ingame_nick}`], ["tm", when(v.created_at)]], "기다리는 인증이 없어요.");
+  rows("a-tix", a.tickets, (t) => [["nm", t.name], ["", `${{ report: "신고", suggest: "건의", ask: "문의" }[t.kind] || t.kind} · ${t.title}`], ["tm", t.claimed ? `${t.claimed} 맡음` : when(t.created_at)]], "열린 티켓이 없어요.");
+  rows("a-warn", a.warnings, (w) => [["nm", w.name], ["", w.reason], ["tm", `${w.moderator} · ${when(w.created_at)}`]], "경고 기록이 없어요.");
+  rows("a-res", a.restrictions, (r) => [["nm", r.name], ["", r.reason], ["tm", `${r.moderator} · ${when(r.created_at)}`]], "이용 제한된 사람이 없어요.");
+  rows("a-ord", a.orders, (o) => [["nm", o.name], ["", `${o.kind === "buy" ? "사기" : "쓰기"} ${ITEM_NAMES[String(o.item).replace("item:", "")] || o.item || "자동"} · ${o.status === "done" ? "완료" : o.status === "fail" ? "실패" : "처리 중"}`], ["tm", when(o.created_at)]], "웹 주문이 없어요.");
 }
 
 // ── 디스코드 로그인 (Supabase Auth) ──
@@ -191,7 +287,22 @@ function setupAuth() {
     $("me-items").textContent = items.length ? items.join(", ") : "아직 없어요";
     $("me-warn").hidden = data.member;
     renderShelf();
+    const [dash, admin] = await Promise.all([sb.rpc("web_dashboard"), sb.rpc("web_admin")]);
+    renderDash(dash.data);
+    renderAdmin(admin.data);
+    loadMatches();
   }
+
+  async function loadMatches() {
+    const mine = document.querySelector("#matches .chip[aria-pressed='true']")?.dataset.mine === "1";
+    const { data } = await sb.rpc("web_matches", { p_limit: 30, p_mine: mine });
+    renderMatches(data);
+  }
+  const mchips = [...document.querySelectorAll("#matches .chip")];
+  mchips.forEach((c) => c.addEventListener("click", () => {
+    mchips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+    if (shop.me) loadMatches();
+  }));
 
   let shownFor = null;
   async function render(session) {
@@ -205,6 +316,10 @@ function setupAuth() {
       shop.me = null;
       $("wallet-amt").textContent = "로그인하면 보여요";
       renderShelf();
+      renderDash(null);
+      renderAdmin(null);
+      renderMatches(null);
+      $("m-empty").textContent = "디스코드로 로그인하면 내전 기록이 보여요.";
       return;
     }
     if (shownFor === user.id) return;

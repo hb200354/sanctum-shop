@@ -304,3 +304,94 @@ footer:not(.strip) p { margin: 12px 0 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ── 탭 아이콘: 내전 (반은 블루 · 반은 레드) · 운영진 (방패) ── */
+.t-match { background: linear-gradient(90deg, var(--sky-d) 0 50%, var(--peach-d) 50%); }
+.t-admin { border-radius: 0; background: var(--lilac-d); clip-path: polygon(50% 0, 100% 16%, 92% 66%, 50% 100%, 8% 66%, 0 16%); }
+
+.empty { color: var(--ink-soft); font-size: 14px; }
+ul.rows, .rank-list, .live-list { list-style: none; margin: 14px 0 0; padding: 0; }
+
+/* ── 홈 대시보드 ── */
+.dash { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; align-items: start; }
+.dash h2 { font-size: 22px; }
+.dash-me { background: var(--lilac-l); box-shadow: 0 7px 0 var(--lilac); }
+.stat-row { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-row li { background: var(--white); border-radius: 18px; padding: 12px 14px; }
+.stat-row b { display: block; font: 26px/1.1 var(--round); }
+.stat-row span { font-size: 13px; color: var(--ink-soft); }
+.dash-note { margin: 12px 0 0; font-size: 13px; color: var(--ink-soft); }
+.rank-list li { display: grid; grid-template-columns: 28px 1fr auto; column-gap: 10px; align-items: center; padding: 7px 0; border-bottom: 2px dotted var(--mist); }
+.rank-list li:last-child { border-bottom: 0; }
+.rank-list .rk { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--mist); font: 14px var(--round); }
+.rank-list li:nth-child(1) .rk { background: var(--butter); }
+.rank-list li:nth-child(2) .rk, .rank-list li:nth-child(3) .rk { background: var(--lilac); }
+.rank-list .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-list .sc { font: 16px var(--round); }
+.rank-list .gm { grid-column: 2 / 4; font-size: 12px; color: var(--ink-soft); }
+.rank-list li.empty { display: block; border: 0; }
+.live-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 14px; margin-bottom: 8px; border-radius: 16px; background: var(--mist); }
+.live-list b { font-weight: 700; }
+.live-list span { grid-column: 1; font-size: 13px; color: var(--ink-soft); }
+.live-list em { grid-row: 1 / 3; grid-column: 2; align-self: center; font: normal 13px var(--round); padding: 3px 10px; border-radius: 999px; background: var(--butter); }
+.live-list li.empty { display: block; background: none; padding: 0; }
+
+/* ── 내전 기록 ── */
+.panel-head .chips { margin-left: auto; }
+.match-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 18px; }
+.match { border-radius: 24px; background: var(--mist); padding: 14px; }
+.match.mine { box-shadow: inset 0 0 0 3px var(--lilac-d); }
+.match-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 4px 10px; }
+.match-head b { font: 20px var(--round); }
+.match-head span { font-size: 13px; color: var(--ink-soft); }
+.match-head em { margin-left: auto; font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--white); }
+.teams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.team { border-radius: 18px; padding: 10px 12px; background: var(--white); }
+.team.blue .team-name { color: #3b7fc4; }
+.team.red .team-name { color: #c4527f; }
+.team.win.blue { box-shadow: inset 0 0 0 3px var(--sky-d); }
+.team.win.red { box-shadow: inset 0 0 0 3px var(--peach-d); }
+.team-name { margin: 0 0 6px; font: 15px var(--round); }
+.team ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.team li { display: flex; gap: 8px; overflow: hidden; white-space: nowrap; }
+.team li span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.team li.me { font-weight: 700; }
+.team .pos { flex: none; width: 30px; color: var(--ink-soft); }
+
+/* ── 운영진 현황판 ── */
+#admin { justify-content: flex-start; }
+.stat-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.tile-stat { background: var(--white); border-radius: 22px; padding: 14px 16px; box-shadow: 0 5px 0 var(--ledge); }
+.tile-stat span { display: block; font-size: 13px; color: var(--ink-soft); }
+.tile-stat b { display: block; font: 28px/1.15 var(--round); }
+.tile-stat em { font-style: normal; font-size: 12px; color: var(--ink-soft); }
+.bars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 8px; align-items: end; height: 190px; margin-top: 14px; }
+.day-bar { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.day-bar i { width: 100%; max-width: 34px; min-height: 4px; border-radius: 10px 10px 4px 4px; background: var(--lilac); }
+.day-bar:last-child i { background: var(--lilac-d); }
+.day-bar em { font-style: normal; font-size: 11px; color: #c4527f; min-height: 14px; }
+.day-bar span { font-size: 11px; color: var(--ink-soft); }
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.admin-grid h2 { font-size: 20px; }
+ul.rows li { display: grid; grid-template-columns: minmax(70px, auto) 1fr; gap: 0 10px; padding: 8px 0; border-bottom: 2px dotted var(--mist); font-size: 14px; }
+ul.rows li:last-child { border-bottom: 0; }
+ul.rows .nm { font-weight: 700; }
+ul.rows .tm { grid-column: 2; font-size: 12px; color: var(--ink-soft); }
+ul.rows li.empty { display: block; }
+
+@media (max-width: 1000px) {
+  .dash { grid-template-columns: 1fr 1fr; }
+  .dash-me { grid-column: 1 / -1; }
+  .stat-row { grid-template-columns: repeat(4, 1fr); }
+  .stat-tiles { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .dash { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .stat-tiles { grid-template-columns: 1fr 1fr; }
+  .bars { gap: 3px; height: 150px; }
+  .day-bar span { font-size: 9px; }
+  .match-list, .admin-grid { grid-template-columns: 1fr; }
+  .panel-head .chips { margin-left: 0; }
+  .tab { font-size: 12px; }
+}

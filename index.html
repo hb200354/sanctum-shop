@@ -47,12 +47,34 @@
   <a class="tab" href="#cash"><span class="ticon t-cash" aria-hidden="true"></span>충전</a>
   <a class="tab" href="#shop"><span class="ticon t-shop" aria-hidden="true"></span>꾸미기</a>
   <a class="tab" href="#member"><span class="ticon t-member" aria-hidden="true"></span>멤버십</a>
+  <a class="tab" href="#matches"><span class="ticon t-match" aria-hidden="true"></span>내전</a>
   <a class="tab" href="#help"><span class="ticon t-help" aria-hidden="true"></span>도움말</a>
+  <a class="tab" href="#admin" id="tab-admin" hidden><span class="ticon t-admin" aria-hidden="true"></span>운영진</a>
 </nav>
 
 <main class="stage">
   <!-- 홈: 이번 주 진열 -->
   <section class="scene" id="home" aria-label="홈">
+    <div class="dash" id="dash" hidden>
+      <div class="panel dash-me">
+        <h2 id="d-hello">오늘의 생텀</h2>
+        <ul class="stat-row">
+          <li><b id="d-att">-</b><span>오늘 출석</span></li>
+          <li><b id="d-pts">-</b><span>내 시즌 포인트</span></li>
+          <li><b id="d-days">-</b><span>내 출석</span></li>
+          <li><b id="d-score">-</b><span>내 파워 점수</span></li>
+        </ul>
+        <p class="dash-note" id="d-note"></p>
+      </div>
+      <div class="panel dash-rank">
+        <h2>파워랭킹</h2>
+        <ol class="rank-list" id="d-rank"></ol>
+      </div>
+      <div class="panel dash-live">
+        <h2>지금 열린 파티 · 내전</h2>
+        <ul class="live-list" id="d-live"></ul>
+      </div>
+    </div>
     <div class="feature panel">
       <div class="showcase" aria-hidden="true">
         <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
@@ -160,6 +182,40 @@
         <p class="fine">꾸미기 혜택만 있어요. 내전 점수, 순위, 시즌 포인트, 추첨에는 영향이 없어요.</p>
       </div>
     </div>
+  </section>
+
+  <!-- 내전 기록: 끝난 판 최근 순 -->
+  <section class="scene" id="matches" aria-label="내전 기록" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>내전 기록</h2>
+        <p>끝난 내전을 최근 순으로 보여 줘요.</p>
+        <div class="chips" role="group" aria-label="거르기">
+          <button class="chip" aria-pressed="true" data-mine="0">전체</button>
+          <button class="chip" aria-pressed="false" data-mine="1">내가 뛴 판</button>
+        </div>
+      </div>
+      <p class="empty" id="m-empty">디스코드로 로그인하면 내전 기록이 보여요.</p>
+      <div class="match-list" id="m-list"></div>
+    </div>
+  </section>
+
+  <!-- 운영진: 읽기 전용 현황판 (운영진만) -->
+  <section class="scene" id="admin" aria-label="운영진" hidden>
+    <div class="stat-tiles" id="a-tiles"></div>
+    <div class="panel">
+      <h2>최근 14일</h2>
+      <div class="bars" id="a-bars"></div>
+      <p class="fine">막대는 그날 출석한 사람, 위 숫자는 그날 새로 들어온 사람이에요.</p>
+    </div>
+    <div class="admin-grid">
+      <div class="panel"><h2>인증 대기</h2><ul class="rows" id="a-ver"></ul></div>
+      <div class="panel"><h2>열린 신고 · 건의</h2><ul class="rows" id="a-tix"></ul></div>
+      <div class="panel"><h2>최근 경고</h2><ul class="rows" id="a-warn"></ul></div>
+      <div class="panel"><h2>이용 제한</h2><ul class="rows" id="a-res"></ul></div>
+      <div class="panel"><h2>웹 주문</h2><ul class="rows" id="a-ord"></ul></div>
+    </div>
+    <p class="fine">보기만 하는 화면이에요. 처리는 디스코드 봇명령 채널의 관리 패널에서 해요.</p>
   </section>
 
   <!-- 도움말: 이용 방법 · 알아 둘 것 · 질문 · 사업자 정보 -->
