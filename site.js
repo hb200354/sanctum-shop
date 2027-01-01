@@ -47,7 +47,7 @@ function toast(text) {
 function setupBuy() {
   document.querySelectorAll("[data-buy]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      toast(`「${btn.dataset.buy}」 결제는 곧 열려요. 디스코드 로그인과 결제 연결을 준비하고 있어요.`);
+      toast(`「${btn.dataset.buy}」 결제는 아직 준비 중이에요. 결제 심사가 끝나면 열려요.`);
     });
   });
 }
@@ -79,7 +79,7 @@ function setupPicks() {
   pickOne(".pack", (p) => {
     $("sel-amount").textContent = `${p.dataset.amount}캐시`;
     $("sel-bonus").textContent = p.dataset.bonus;
-    $("sel-buy").textContent = `${p.dataset.price} 결제하기`;
+    $("sel-buy").textContent = `${p.dataset.price} · 준비 중`;
     $("sel-buy").dataset.buy = `${p.dataset.amount} 캐시`;
   });
 }
@@ -125,7 +125,7 @@ function renderShelf() {
     return b;
   }));
   const [key, name, grade] = CATALOG.find(([k]) => k === shop.picked);
-  $("pv-card").src = `assets/bg/${key}.jpg`;
+  $("pv-card").src = `assets/card/${key}.jpg`;
   $("item-name").textContent = name;
   $("item-grade").textContent = grade;
   $("item-grade").dataset.grade = grade;

@@ -112,6 +112,9 @@ body.app::before { width: 520px; height: 520px; right: -180px; bottom: -220px; b
 .panel-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .panel-head h2, .panel > h2 { font-size: 28px; }
 .panel-head p { margin: 0; color: var(--ink-soft); }
+.soon { margin-left: auto; padding: 5px 14px; border-radius: 999px; background: var(--butter); font: 15px var(--round); }
+.soon-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 14px; }
+.btn[aria-disabled="true"] { background: var(--lilac-d); box-shadow: 0 5px 0 #8f84e6; }
 .grade-pill { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 999px; font: 14px var(--round); background: var(--sky); }
 [data-grade="고급"].grade-pill { background: var(--lilac); }
 [data-grade="희귀"].grade-pill { background: var(--peach); }
