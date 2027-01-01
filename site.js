@@ -152,9 +152,9 @@ function setupShelf() {
 
 // ── 별빛 상점 미리보기 (config [stars] items 와 같게 · 실제 확인은 봇이) ──
 const STAR_ITEMS = [
-  ["cafe", "카페 아메리카노 쿠폰", 450, 4500],
-  ["store", "편의점 모바일 상품권 3천 원", 300, 3000],
-  ["store5", "편의점 모바일 상품권 5천 원", 500, 5000],
+  ["cafe", "카페 아메리카노 쿠폰", 300, 4500],
+  ["store", "편의점 모바일 상품권 3천 원", 200, 3000],
+  ["store5", "편의점 모바일 상품권 5천 원", 330, 5000],
 ];
 function renderStarItems() {
   const box = document.getElementById("s-items");
