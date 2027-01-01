@@ -89,9 +89,9 @@ function setupPicks() {
 // 화면은 보여 주기만. 실제 가격 · 보유 · 포인트 확인은 봇이 주문을 처리할 때 한다.
 const PRICES = { "일반": 300, "고급": 800, "희귀": 1500 };
 const CATALOG = [
-  ["f_purple", "보라 수정", "일반"], ["f_blue", "푸른 달", "일반"], ["f_gold", "황금 성", "일반"], ["f_red", "붉은 달", "일반"],
-  ["lavender", "라벤더 정원", "고급"], ["sakura", "벚꽃 정원", "고급"], ["ocean", "심해 궁전", "고급"], ["green", "초록 숲", "고급"],
-  ["ice", "오로라 얼음성", "희귀"], ["crimson", "핏빛 가시", "희귀"],
+  ["f_purple", "보라 수정", "일반"], ["f_blue", "푸른 달", "일반"], ["f_gold", "황금 성운", "일반"], ["f_red", "붉은 달", "일반"],
+  ["lavender", "라벤더 정원", "고급"], ["sakura", "벚꽃 정원", "고급"], ["ocean", "심해 성운", "고급"], ["green", "초록 숲", "고급"],
+  ["ice", "오로라 빙하", "희귀"], ["crimson", "핏빛 가시", "희귀"],
 ];
 const ITEM_NAMES = Object.fromEntries(CATALOG.map(([k, n]) => [k, n]));
 const shop = { me: null, picked: "ice", order: null };  // me: 로그인하면 shop_me() 결과
