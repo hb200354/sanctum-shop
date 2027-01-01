@@ -210,6 +210,7 @@ img.sw { width: 100%; object-fit: cover; background: var(--lilac-l); }
 .perk { grid-row: span 2; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font: 18px var(--round); }
 .perk.sw { aspect-ratio: auto; }
 .pk-title { background: var(--butter); }
+.pk-room { background: var(--sky); font-size: 30px; }
 .pk-month { background: var(--white); box-shadow: inset 0 12px 0 var(--peach-d); padding-top: 10px; }
 
 /* ── 도움말 ── */
